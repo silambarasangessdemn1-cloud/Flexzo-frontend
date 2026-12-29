@@ -180,7 +180,7 @@ export interface AdminSubmissionsResponse {
 
 const API_BASE = (
   (import.meta.env.VITE_API_URL as string | undefined) ||
-  'https://kms-backend-dmgq.onrender.com'
+  'https://flexzo-backend.onrender.com'
 ).replace(/\/+$/, '');
 
 function apiUrl(path: string): string {
@@ -190,9 +190,9 @@ function apiUrl(path: string): string {
 function authHeaders(token: string): Record<string, string> {
   return token
     ? {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      }
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    }
     : { 'Content-Type': 'application/json' };
 }
 
