@@ -913,7 +913,123 @@ export function AdminPage({
                 </span>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Mobile Card View */}
+              <div className="md:hidden divide-y divide-[#edf1ee]">
+                {filteredNominations.map((item) => {
+                  const readyCount = item.checkedDocs.filter(Boolean).length;
+                  const isConfirming = confirmDeleteId === item.id;
+                  return (
+                    <div key={item.id} className="p-4 space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-[12px] font-bold text-[#081b3d] tabular-nums">
+                            {item.referenceId}
+                          </p>
+                          <p className="text-[11px] text-[#738077]">
+                            {formatDateTime(item.submittedAt)}
+                          </p>
+                        </div>
+                        <select
+                          value={item.status}
+                          onChange={(e) =>
+                            void handleUpdateDProfStatus(
+                              item.id,
+                              e.target.value as SubmissionStatus
+                            )
+                          }
+                          aria-label={`Status for ${item.fullName}`}
+                          className={`text-[11px] font-bold px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none shrink-0 ${STATUS_STYLES[item.status]}`}
+                        >
+                          {STATUS_OPTIONS.map((status) => (
+                            <option key={status} value={status}>
+                              {status}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <p className="font-bold text-[15px] text-[#1f2b24]">{item.fullName}</p>
+                        <p className="text-[12.5px] font-medium text-[#526158]">
+                          {item.currentRole}
+                          {item.organization ? ` · ${item.organization}` : ''} ({item.experience})
+                        </p>
+                        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[#404e45]">
+                          <a href={`mailto:${item.email}`} className="hover:text-[#02361c] inline-flex items-center gap-1 break-all">
+                            <Mail className="w-3.5 h-3.5 text-[#738077] shrink-0" />
+                            {item.email}
+                          </a>
+                          <a href={`tel:${item.phone.replace(/\s+/g, '')}`} className="hover:text-[#02361c] inline-flex items-center gap-1">
+                            <Phone className="w-3.5 h-3.5 text-[#738077] shrink-0" />
+                            {item.phone}
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl bg-[#faf9f5] border border-[#edf1ee] p-3">
+                        <p className="text-[12px] font-semibold text-[#02361c]">
+                          {item.selectedArea}
+                        </p>
+                        <p className="text-[12px] text-[#526158] line-clamp-2 mt-0.5">
+                          {item.achievement}
+                        </p>
+                        <div className="mt-2 flex items-center gap-2">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#7a5416] bg-[#f7f1e3] px-2 py-0.5 rounded-full">
+                            <ClipboardCheck className="w-3 h-3" />
+                            {readyCount} / 4 Docs
+                          </span>
+                          {item.uploadedFiles.length > 0 && (
+                            <span className="text-[11px] text-[#526158]">
+                              {item.uploadedFiles.length} file{item.uploadedFiles.length === 1 ? '' : 's'}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedNomination(item)}
+                          className="flex-1 h-9 px-3 rounded-xl bg-[#02361c] hover:bg-[#06522c] text-white text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          View Details
+                        </button>
+                        <a
+                          href={`https://wa.me/${toWaNumber(item.phone)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Chat on WhatsApp"
+                          className="h-9 w-9 rounded-xl border border-[#d4dfd7] text-[#02361c] hover:bg-[#e8f3ed] inline-flex items-center justify-center shrink-0"
+                        >
+                          <MessageCircle className="w-4 h-4" />
+                        </a>
+                        {isConfirming ? (
+                          <button
+                            type="button"
+                            onClick={() => void handleDeleteNomination(item.id)}
+                            className="h-9 px-3 rounded-xl bg-red-600 text-white text-[11px] font-bold cursor-pointer shrink-0"
+                          >
+                            Confirm
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(item.id)}
+                            title="Delete submission"
+                            className="h-9 w-9 rounded-xl border border-[#e6e6e6] text-[#738077] hover:text-red-600 hover:border-red-200 hover:bg-red-50 inline-flex items-center justify-center cursor-pointer shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[920px]">
                   <thead>
                     <tr className="border-b border-[#edf1ee] text-[11px] font-bold uppercase tracking-wider text-[#526158] bg-[#fafbfa]">
@@ -1053,7 +1169,99 @@ export function AdminPage({
                 </span>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Mobile Card View */}
+              <div className="md:hidden divide-y divide-[#edf1ee]">
+                {filteredCallbacks.map((item) => {
+                  const isConfirming = confirmDeleteId === item.id;
+                  return (
+                    <div key={item.id} className="p-4 space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="inline-block text-[11px] font-semibold bg-[#eef2ef] text-[#02361c] px-2.5 py-0.5 rounded-full">
+                            {CATEGORY_LABELS[item.category]}
+                          </span>
+                          <p className="text-[11px] text-[#738077] mt-1">
+                            {formatDateTime(item.submittedAt)}
+                          </p>
+                        </div>
+                        <select
+                          value={item.status}
+                          onChange={(e) =>
+                            void handleUpdateCallbackStatus(
+                              item.id,
+                              e.target.value as SubmissionStatus
+                            )
+                          }
+                          aria-label={`Status for ${item.name}`}
+                          className={`text-[11px] font-bold px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none shrink-0 ${STATUS_STYLES[item.status]}`}
+                        >
+                          {STATUS_OPTIONS.map((status) => (
+                            <option key={status} value={status}>
+                              {status}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <p className="font-bold text-[15px] text-[#1f2b24]">{item.name}</p>
+                        <p className="text-[12.5px] text-[#526158] mt-0.5">
+                          {item.context || 'General Inquiry'}
+                        </p>
+                        <div className="mt-2 flex flex-col gap-1 text-[12.5px] text-[#404e45]">
+                          <a
+                            href={`mailto:${item.email}`}
+                            className="hover:text-[#02361c] inline-flex items-center gap-1.5 break-all"
+                          >
+                            <Mail className="w-3.5 h-3.5 text-[#738077] shrink-0" />
+                            {item.email}
+                          </a>
+                          <a
+                            href={`tel:${item.phone.replace(/\s+/g, '')}`}
+                            className="hover:text-[#02361c] inline-flex items-center gap-1.5"
+                          >
+                            <Phone className="w-3.5 h-3.5 text-[#738077] shrink-0" />
+                            {item.phone}
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1">
+                        <a
+                          href={`https://wa.me/${toWaNumber(item.phone)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 h-9 px-3 rounded-xl border border-[#d4dfd7] text-[#02361c] hover:bg-[#e8f3ed] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          WhatsApp
+                        </a>
+                        {isConfirming ? (
+                          <button
+                            type="button"
+                            onClick={() => void handleDeleteCallback(item.id)}
+                            className="h-9 px-3 rounded-xl bg-red-600 text-white text-[11px] font-bold cursor-pointer shrink-0"
+                          >
+                            Confirm
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(item.id)}
+                            title="Delete submission"
+                            className="h-9 w-9 rounded-xl border border-[#e6e6e6] text-[#738077] hover:text-red-600 hover:border-red-200 hover:bg-red-50 inline-flex items-center justify-center cursor-pointer shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[820px]">
                   <thead>
                     <tr className="border-b border-[#edf1ee] text-[11px] font-bold uppercase tracking-wider text-[#526158] bg-[#fafbfa]">
