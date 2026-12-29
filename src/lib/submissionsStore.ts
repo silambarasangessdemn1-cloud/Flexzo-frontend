@@ -178,6 +178,15 @@ export interface AdminSubmissionsResponse {
   dbError: string | null;
 }
 
+const API_BASE = (
+  (import.meta.env.VITE_API_URL as string | undefined) ||
+  'https://kms-backend-dmgq.onrender.com'
+).replace(/\/+$/, '');
+
+function apiUrl(path: string): string {
+  return `${API_BASE}${path}`;
+}
+
 function authHeaders(token: string): Record<string, string> {
   return token
     ? {
@@ -195,7 +204,7 @@ export async function submitCallbackForm(input: {
   context?: string;
 }): Promise<{ source: 'mongodb' | 'local'; item: CallbackSubmission }> {
   try {
-    const res = await fetch('/api/submissions/callbacks', {
+    const res = await fetch(apiUrl('/api/submissions/callbacks'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input),
@@ -242,7 +251,7 @@ export async function submitDProfForm(input: {
   uploadedFiles: string[];
 }): Promise<{ source: 'mongodb' | 'local'; item: DProfSubmission }> {
   try {
-    const res = await fetch('/api/submissions/dprof', {
+    const res = await fetch(apiUrl('/api/submissions/dprof'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input),
@@ -274,7 +283,7 @@ export async function submitDProfForm(input: {
 }
 
 export async function fetchAdminAuthStatus(token: string): Promise<AdminAuthStatus> {
-  const res = await fetch('/api/admin/auth-status', {
+  const res = await fetch(apiUrl('/api/admin/auth-status'), {
     headers: token ? { Authorization: `Bearer ${token}` } : undefined,
   });
   if (!res.ok) {
@@ -287,7 +296,7 @@ export async function setupAdminAccount(
   username: string,
   password: string
 ): Promise<{ token: string; username: string }> {
-  const res = await fetch('/api/admin/setup', {
+  const res = await fetch(apiUrl('/api/admin/setup'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password }),
@@ -307,7 +316,7 @@ export async function loginAdmin(
   username: string,
   password: string
 ): Promise<{ token: string; username: string }> {
-  const res = await fetch('/api/admin/login', {
+  const res = await fetch(apiUrl('/api/admin/login'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password }),
@@ -326,7 +335,7 @@ export async function loginAdmin(
 export async function fetchAdminSubmissions(
   token: string
 ): Promise<AdminSubmissionsResponse> {
-  const res = await fetch('/api/admin/submissions', {
+  const res = await fetch(apiUrl('/api/admin/submissions'), {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (res.status === 401) {
@@ -344,7 +353,7 @@ export async function updateCallbackStatusApi(
   id: string,
   status: SubmissionStatus
 ): Promise<void> {
-  const res = await fetch(`/api/admin/callbacks/${encodeURIComponent(id)}`, {
+  const res = await fetch(apiUrl(`/api/admin/callbacks/${encodeURIComponent(id)}`), {
     method: 'PATCH',
     headers: authHeaders(token),
     body: JSON.stringify({ status }),
@@ -357,7 +366,7 @@ export async function updateCallbackStatusApi(
 }
 
 export async function deleteCallbackApi(token: string, id: string): Promise<void> {
-  const res = await fetch(`/api/admin/callbacks/${encodeURIComponent(id)}`, {
+  const res = await fetch(apiUrl(`/api/admin/callbacks/${encodeURIComponent(id)}`), {
     method: 'DELETE',
     headers: { Authorization: `Bearer ${token}` },
   });
@@ -373,7 +382,7 @@ export async function updateDProfStatusApi(
   id: string,
   status: SubmissionStatus
 ): Promise<void> {
-  const res = await fetch(`/api/admin/dprof/${encodeURIComponent(id)}`, {
+  const res = await fetch(apiUrl(`/api/admin/dprof/${encodeURIComponent(id)}`), {
     method: 'PATCH',
     headers: authHeaders(token),
     body: JSON.stringify({ status }),
@@ -386,7 +395,7 @@ export async function updateDProfStatusApi(
 }
 
 export async function deleteDProfApi(token: string, id: string): Promise<void> {
-  const res = await fetch(`/api/admin/dprof/${encodeURIComponent(id)}`, {
+  const res = await fetch(apiUrl(`/api/admin/dprof/${encodeURIComponent(id)}`), {
     method: 'DELETE',
     headers: { Authorization: `Bearer ${token}` },
   });
