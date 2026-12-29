@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif-hero: "Merriweather", Georgia, "Times New Roman", serif;
+
+  --color-brand: #02361c;
+  --color-brand-hover: #06522c;
+  --color-brand-shade: #012814;
+  --color-brand-dark: #011f10;
+  --color-brand-deep: #06522c;
+
+  --color-gold: #b88024;
+  --color-gold-light: #d4a246;
+  --color-gold-soft: #f7f1e3;
+
+  --color-ink-1: #1f2b24;
+  --color-ink-2: #526158;
+  --color-ink-3: #839188;
+  --color-border-soft: #e2e8e4;
+  --color-surface-soft: #f7f9f7;
+  --color-surface-muted: #f1f4f2;
+  --color-surface-chip: #eef2ef;
+  --color-surface-dark: #042414;
+  --color-surface-dark-alt: #062b18;
+  --color-surface-footer: #011f10;
+  --color-highlight-bg: #f7f1e3;
+  --color-highlight-text: #9a6b19;
+  --color-accent-blue: #123c2d;
+  --color-linkedin: #0a66c2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #333333;
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+}
+
+.font-serif-hero {
+  font-family: var(--font-serif-hero);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 48s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+@keyframes cue-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  12%, 88% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.animate-cue {
+  animation: cue-fade-up 2.6s ease-in-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-cue,
+  .animate-modal-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
